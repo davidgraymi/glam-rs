@@ -330,7 +330,7 @@ impl Mat3 {
     /// [`Self::transform_point2()`] and [`Self::transform_vector2()`].
     #[inline]
     #[must_use]
-    pub fn from_translation(translation: Vec2) -> Self {
+    pub const fn from_translation(translation: Vec2) -> Self {
         Self::from_cols(
             Vec3::X,
             Vec3::Y,
@@ -376,7 +376,7 @@ impl Mat3 {
     /// Will panic if all elements of `scale` are zero when `glam_assert` is enabled.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: Vec2) -> Self {
+    pub const fn from_scale(scale: Vec2) -> Self {
         // Do not panic as long as any component is non-zero
         glam_assert!(scale.cmpne(Vec2::ZERO).any());
 
@@ -493,7 +493,7 @@ impl Mat3 {
     /// Returns the transpose of `self`.
     #[inline]
     #[must_use]
-    pub fn transpose(&self) -> Self {
+    pub const fn transpose(&self) -> Self {
         Self {
             x_axis: Vec3::new(self.x_axis.x, self.y_axis.x, self.z_axis.x),
             y_axis: Vec3::new(self.x_axis.y, self.y_axis.y, self.z_axis.y),
@@ -504,7 +504,7 @@ impl Mat3 {
     /// Returns the diagonal of `self`.
     #[inline]
     #[must_use]
-    pub fn diagonal(&self) -> Vec3 {
+    pub const fn diagonal(&self) -> Vec3 {
         Vec3::new(self.x_axis.x, self.y_axis.y, self.z_axis.z)
     }
 

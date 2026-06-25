@@ -231,7 +231,7 @@ impl DMat2 {
     /// Returns the transpose of `self`.
     #[inline]
     #[must_use]
-    pub fn transpose(&self) -> Self {
+    pub const fn transpose(&self) -> Self {
         Self {
             x_axis: DVec2::new(self.x_axis.x, self.y_axis.x),
             y_axis: DVec2::new(self.x_axis.y, self.y_axis.y),
@@ -241,7 +241,7 @@ impl DMat2 {
     /// Returns the diagonal of `self`.
     #[inline]
     #[must_use]
-    pub fn diagonal(&self) -> DVec2 {
+    pub const fn diagonal(&self) -> DVec2 {
         DVec2::new(self.x_axis.x, self.y_axis.y)
     }
 

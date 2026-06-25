@@ -56,7 +56,7 @@ impl DAffine2 {
     /// Creates an affine transform from a `[f64; 6]` array stored in column major order.
     #[inline]
     #[must_use]
-    pub fn from_cols_array(m: &[f64; 6]) -> Self {
+    pub const fn from_cols_array(m: &[f64; 6]) -> Self {
         Self {
             matrix2: DMat2::from_cols_array(&[m[0], m[1], m[2], m[3]]),
             translation: DVec2::from_array([m[4], m[5]]),
@@ -66,7 +66,7 @@ impl DAffine2 {
     /// Creates a `[f64; 6]` array storing data in column major order.
     #[inline]
     #[must_use]
-    pub fn to_cols_array(&self) -> [f64; 6] {
+    pub const fn to_cols_array(&self) -> [f64; 6] {
         let x = &self.matrix2.x_axis;
         let y = &self.matrix2.y_axis;
         let z = &self.translation;
@@ -128,7 +128,7 @@ impl DAffine2 {
     /// Note that if any scale is zero the transform will be non-invertible.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: DVec2) -> Self {
+    pub const fn from_scale(scale: DVec2) -> Self {
         Self {
             matrix2: DMat2::from_diagonal(scale),
             translation: DVec2::ZERO,
@@ -148,7 +148,7 @@ impl DAffine2 {
     /// Creates an affine transformation from the given 2D `translation`.
     #[inline]
     #[must_use]
-    pub fn from_translation(translation: DVec2) -> Self {
+    pub const fn from_translation(translation: DVec2) -> Self {
         Self {
             matrix2: DMat2::IDENTITY,
             translation,
@@ -158,7 +158,7 @@ impl DAffine2 {
     /// Creates an affine transform from a 2x2 matrix (expressing scale, shear and rotation)
     #[inline]
     #[must_use]
-    pub fn from_mat2(matrix2: DMat2) -> Self {
+    pub const fn from_mat2(matrix2: DMat2) -> Self {
         Self {
             matrix2,
             translation: DVec2::ZERO,
@@ -172,7 +172,7 @@ impl DAffine2 {
     /// `DAffine2::from_translation(translation) * DAffine2::from_mat2(mat2)`
     #[inline]
     #[must_use]
-    pub fn from_mat2_translation(matrix2: DMat2, translation: DVec2) -> Self {
+    pub const fn from_mat2_translation(matrix2: DMat2, translation: DVec2) -> Self {
         Self {
             matrix2,
             translation,

@@ -202,7 +202,7 @@ impl IVec4 {
     /// Creates a 4D vector from `self` with the given value of `x`.
     #[inline]
     #[must_use]
-    pub fn with_x(mut self, x: i32) -> Self {
+    pub const fn with_x(mut self, x: i32) -> Self {
         self.x = x;
         self
     }
@@ -210,7 +210,7 @@ impl IVec4 {
     /// Creates a 4D vector from `self` with the given value of `y`.
     #[inline]
     #[must_use]
-    pub fn with_y(mut self, y: i32) -> Self {
+    pub const fn with_y(mut self, y: i32) -> Self {
         self.y = y;
         self
     }
@@ -218,7 +218,7 @@ impl IVec4 {
     /// Creates a 4D vector from `self` with the given value of `z`.
     #[inline]
     #[must_use]
-    pub fn with_z(mut self, z: i32) -> Self {
+    pub const fn with_z(mut self, z: i32) -> Self {
         self.z = z;
         self
     }
@@ -226,7 +226,7 @@ impl IVec4 {
     /// Creates a 4D vector from `self` with the given value of `w`.
     #[inline]
     #[must_use]
-    pub fn with_w(mut self, w: i32) -> Self {
+    pub const fn with_w(mut self, w: i32) -> Self {
         self.w = w;
         self
     }
@@ -234,7 +234,7 @@ impl IVec4 {
     /// Computes the dot product of `self` and `rhs`.
     #[inline]
     #[must_use]
-    pub fn dot(self, rhs: Self) -> i32 {
+    pub const fn dot(self, rhs: Self) -> i32 {
         (self.x * rhs.x) + (self.y * rhs.y) + (self.z * rhs.z) + (self.w * rhs.w)
     }
 
@@ -250,7 +250,7 @@ impl IVec4 {
     /// In other words this computes `[min(x, rhs.x), min(self.y, rhs.y), ..]`.
     #[inline]
     #[must_use]
-    pub fn min(self, rhs: Self) -> Self {
+    pub const fn min(self, rhs: Self) -> Self {
         Self {
             x: if self.x < rhs.x { self.x } else { rhs.x },
             y: if self.y < rhs.y { self.y } else { rhs.y },
@@ -264,7 +264,7 @@ impl IVec4 {
     /// In other words this computes `[max(self.x, rhs.x), max(self.y, rhs.y), ..]`.
     #[inline]
     #[must_use]
-    pub fn max(self, rhs: Self) -> Self {
+    pub const fn max(self, rhs: Self) -> Self {
         Self {
             x: if self.x > rhs.x { self.x } else { rhs.x },
             y: if self.y > rhs.y { self.y } else { rhs.y },
@@ -311,7 +311,7 @@ impl IVec4 {
     #[doc(alias = "argmin")]
     #[inline]
     #[must_use]
-    pub fn min_position(self) -> usize {
+    pub const fn min_position(self) -> usize {
         let mut min = self.x;
         let mut index = 0;
         if self.y < min {
@@ -332,7 +332,7 @@ impl IVec4 {
     #[doc(alias = "argmax")]
     #[inline]
     #[must_use]
-    pub fn max_position(self) -> usize {
+    pub const fn max_position(self) -> usize {
         let mut max = self.x;
         let mut index = 0;
         if self.y > max {
@@ -354,7 +354,7 @@ impl IVec4 {
     /// In other words, this computes `self.x + self.y + ..`.
     #[inline]
     #[must_use]
-    pub fn element_sum(self) -> i32 {
+    pub const fn element_sum(self) -> i32 {
         self.x + self.y + self.z + self.w
     }
 
@@ -363,7 +363,7 @@ impl IVec4 {
     /// In other words, this computes `self.x * self.y * ..`.
     #[inline]
     #[must_use]
-    pub fn element_product(self) -> i32 {
+    pub const fn element_product(self) -> i32 {
         self.x * self.y * self.z * self.w
     }
 
@@ -466,7 +466,7 @@ impl IVec4 {
     /// Returns a vector containing the absolute value of each element of `self`.
     #[inline]
     #[must_use]
-    pub fn abs(self) -> Self {
+    pub const fn abs(self) -> Self {
         Self {
             x: self.x.abs(),
             y: self.y.abs(),
@@ -482,7 +482,7 @@ impl IVec4 {
     ///  - `-1` if the number is negative
     #[inline]
     #[must_use]
-    pub fn signum(self) -> Self {
+    pub const fn signum(self) -> Self {
         Self {
             x: self.x.signum(),
             y: self.y.signum(),
@@ -500,7 +500,7 @@ impl IVec4 {
     /// bit and negative infinity.
     #[inline]
     #[must_use]
-    pub fn is_negative_bitmask(self) -> u32 {
+    pub const fn is_negative_bitmask(self) -> u32 {
         (self.x.is_negative() as u32)
             | ((self.y.is_negative() as u32) << 1)
             | ((self.z.is_negative() as u32) << 2)
@@ -528,7 +528,7 @@ impl IVec4 {
     /// This function will panic if any `rhs` element is 0 or the division results in overflow.
     #[inline]
     #[must_use]
-    pub fn div_euclid(self, rhs: Self) -> Self {
+    pub const fn div_euclid(self, rhs: Self) -> Self {
         Self::new(
             self.x.div_euclid(rhs.x),
             self.y.div_euclid(rhs.y),
@@ -545,7 +545,7 @@ impl IVec4 {
     /// [Euclidean division]: i32::rem_euclid
     #[inline]
     #[must_use]
-    pub fn rem_euclid(self, rhs: Self) -> Self {
+    pub const fn rem_euclid(self, rhs: Self) -> Self {
         Self::new(
             self.x.rem_euclid(rhs.x),
             self.y.rem_euclid(rhs.y),
@@ -564,7 +564,7 @@ impl IVec4 {
     /// [manhattan distance]: https://en.wikipedia.org/wiki/Taxicab_geometry
     #[inline]
     #[must_use]
-    pub fn manhattan_distance(self, rhs: Self) -> u32 {
+    pub const fn manhattan_distance(self, rhs: Self) -> u32 {
         self.x.abs_diff(rhs.x)
             + self.y.abs_diff(rhs.y)
             + self.z.abs_diff(rhs.z)
@@ -606,7 +606,7 @@ impl IVec4 {
     /// Casts all elements of `self` to `f32`.
     #[inline]
     #[must_use]
-    pub fn as_vec4(self) -> crate::Vec4 {
+    pub const fn as_vec4(self) -> crate::Vec4 {
         crate::Vec4::new(self.x as f32, self.y as f32, self.z as f32, self.w as f32)
     }
 
@@ -614,7 +614,7 @@ impl IVec4 {
     #[cfg(feature = "f64")]
     #[inline]
     #[must_use]
-    pub fn as_dvec4(self) -> crate::DVec4 {
+    pub const fn as_dvec4(self) -> crate::DVec4 {
         crate::DVec4::new(self.x as f64, self.y as f64, self.z as f64, self.w as f64)
     }
 
@@ -622,7 +622,7 @@ impl IVec4 {
     #[cfg(feature = "i8")]
     #[inline]
     #[must_use]
-    pub fn as_i8vec4(self) -> crate::I8Vec4 {
+    pub const fn as_i8vec4(self) -> crate::I8Vec4 {
         crate::I8Vec4::new(self.x as i8, self.y as i8, self.z as i8, self.w as i8)
     }
 
@@ -630,7 +630,7 @@ impl IVec4 {
     #[cfg(feature = "u8")]
     #[inline]
     #[must_use]
-    pub fn as_u8vec4(self) -> crate::U8Vec4 {
+    pub const fn as_u8vec4(self) -> crate::U8Vec4 {
         crate::U8Vec4::new(self.x as u8, self.y as u8, self.z as u8, self.w as u8)
     }
 
@@ -638,7 +638,7 @@ impl IVec4 {
     #[cfg(feature = "i16")]
     #[inline]
     #[must_use]
-    pub fn as_i16vec4(self) -> crate::I16Vec4 {
+    pub const fn as_i16vec4(self) -> crate::I16Vec4 {
         crate::I16Vec4::new(self.x as i16, self.y as i16, self.z as i16, self.w as i16)
     }
 
@@ -646,7 +646,7 @@ impl IVec4 {
     #[cfg(feature = "u16")]
     #[inline]
     #[must_use]
-    pub fn as_u16vec4(self) -> crate::U16Vec4 {
+    pub const fn as_u16vec4(self) -> crate::U16Vec4 {
         crate::U16Vec4::new(self.x as u16, self.y as u16, self.z as u16, self.w as u16)
     }
 
@@ -654,7 +654,7 @@ impl IVec4 {
     #[cfg(feature = "u32")]
     #[inline]
     #[must_use]
-    pub fn as_uvec4(self) -> crate::UVec4 {
+    pub const fn as_uvec4(self) -> crate::UVec4 {
         crate::UVec4::new(self.x as u32, self.y as u32, self.z as u32, self.w as u32)
     }
 
@@ -662,7 +662,7 @@ impl IVec4 {
     #[cfg(feature = "i64")]
     #[inline]
     #[must_use]
-    pub fn as_i64vec4(self) -> crate::I64Vec4 {
+    pub const fn as_i64vec4(self) -> crate::I64Vec4 {
         crate::I64Vec4::new(self.x as i64, self.y as i64, self.z as i64, self.w as i64)
     }
 
@@ -670,7 +670,7 @@ impl IVec4 {
     #[cfg(feature = "u64")]
     #[inline]
     #[must_use]
-    pub fn as_u64vec4(self) -> crate::U64Vec4 {
+    pub const fn as_u64vec4(self) -> crate::U64Vec4 {
         crate::U64Vec4::new(self.x as u64, self.y as u64, self.z as u64, self.w as u64)
     }
 
@@ -678,7 +678,7 @@ impl IVec4 {
     #[cfg(feature = "isize")]
     #[inline]
     #[must_use]
-    pub fn as_isizevec4(self) -> crate::ISizeVec4 {
+    pub const fn as_isizevec4(self) -> crate::ISizeVec4 {
         crate::ISizeVec4::new(
             self.x as isize,
             self.y as isize,
@@ -691,7 +691,7 @@ impl IVec4 {
     #[cfg(feature = "usize")]
     #[inline]
     #[must_use]
-    pub fn as_usizevec4(self) -> crate::USizeVec4 {
+    pub const fn as_usizevec4(self) -> crate::USizeVec4 {
         crate::USizeVec4::new(
             self.x as usize,
             self.y as usize,

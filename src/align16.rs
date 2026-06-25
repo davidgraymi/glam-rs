@@ -4,7 +4,7 @@ pub(crate) struct Align16<T>(pub T);
 
 impl<T> Align16<T> {
     #[allow(dead_code)]
-    pub fn as_ptr(&self) -> *const T {
+    pub const fn as_ptr(&self) -> *const T {
         &self.0
     }
 

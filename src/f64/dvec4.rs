@@ -216,7 +216,7 @@ impl DVec4 {
     /// Creates a 4D vector from `self` with the given value of `x`.
     #[inline]
     #[must_use]
-    pub fn with_x(mut self, x: f64) -> Self {
+    pub const fn with_x(mut self, x: f64) -> Self {
         self.x = x;
         self
     }
@@ -224,7 +224,7 @@ impl DVec4 {
     /// Creates a 4D vector from `self` with the given value of `y`.
     #[inline]
     #[must_use]
-    pub fn with_y(mut self, y: f64) -> Self {
+    pub const fn with_y(mut self, y: f64) -> Self {
         self.y = y;
         self
     }
@@ -232,7 +232,7 @@ impl DVec4 {
     /// Creates a 4D vector from `self` with the given value of `z`.
     #[inline]
     #[must_use]
-    pub fn with_z(mut self, z: f64) -> Self {
+    pub const fn with_z(mut self, z: f64) -> Self {
         self.z = z;
         self
     }
@@ -240,7 +240,7 @@ impl DVec4 {
     /// Creates a 4D vector from `self` with the given value of `w`.
     #[inline]
     #[must_use]
-    pub fn with_w(mut self, w: f64) -> Self {
+    pub const fn with_w(mut self, w: f64) -> Self {
         self.w = w;
         self
     }
@@ -1194,7 +1194,7 @@ impl DVec4 {
     /// Casts all elements of `self` to `f32`.
     #[inline]
     #[must_use]
-    pub fn as_vec4(self) -> crate::Vec4 {
+    pub const fn as_vec4(self) -> crate::Vec4 {
         crate::Vec4::new(self.x as f32, self.y as f32, self.z as f32, self.w as f32)
     }
 
@@ -1202,7 +1202,7 @@ impl DVec4 {
     #[cfg(feature = "i8")]
     #[inline]
     #[must_use]
-    pub fn as_i8vec4(self) -> crate::I8Vec4 {
+    pub const fn as_i8vec4(self) -> crate::I8Vec4 {
         crate::I8Vec4::new(self.x as i8, self.y as i8, self.z as i8, self.w as i8)
     }
 
@@ -1210,7 +1210,7 @@ impl DVec4 {
     #[cfg(feature = "u8")]
     #[inline]
     #[must_use]
-    pub fn as_u8vec4(self) -> crate::U8Vec4 {
+    pub const fn as_u8vec4(self) -> crate::U8Vec4 {
         crate::U8Vec4::new(self.x as u8, self.y as u8, self.z as u8, self.w as u8)
     }
 
@@ -1218,7 +1218,7 @@ impl DVec4 {
     #[cfg(feature = "i16")]
     #[inline]
     #[must_use]
-    pub fn as_i16vec4(self) -> crate::I16Vec4 {
+    pub const fn as_i16vec4(self) -> crate::I16Vec4 {
         crate::I16Vec4::new(self.x as i16, self.y as i16, self.z as i16, self.w as i16)
     }
 
@@ -1226,7 +1226,7 @@ impl DVec4 {
     #[cfg(feature = "u16")]
     #[inline]
     #[must_use]
-    pub fn as_u16vec4(self) -> crate::U16Vec4 {
+    pub const fn as_u16vec4(self) -> crate::U16Vec4 {
         crate::U16Vec4::new(self.x as u16, self.y as u16, self.z as u16, self.w as u16)
     }
 
@@ -1234,7 +1234,7 @@ impl DVec4 {
     #[cfg(feature = "i32")]
     #[inline]
     #[must_use]
-    pub fn as_ivec4(self) -> crate::IVec4 {
+    pub const fn as_ivec4(self) -> crate::IVec4 {
         crate::IVec4::new(self.x as i32, self.y as i32, self.z as i32, self.w as i32)
     }
 
@@ -1242,7 +1242,7 @@ impl DVec4 {
     #[cfg(feature = "u32")]
     #[inline]
     #[must_use]
-    pub fn as_uvec4(self) -> crate::UVec4 {
+    pub const fn as_uvec4(self) -> crate::UVec4 {
         crate::UVec4::new(self.x as u32, self.y as u32, self.z as u32, self.w as u32)
     }
 
@@ -1250,7 +1250,7 @@ impl DVec4 {
     #[cfg(feature = "i64")]
     #[inline]
     #[must_use]
-    pub fn as_i64vec4(self) -> crate::I64Vec4 {
+    pub const fn as_i64vec4(self) -> crate::I64Vec4 {
         crate::I64Vec4::new(self.x as i64, self.y as i64, self.z as i64, self.w as i64)
     }
 
@@ -1258,7 +1258,7 @@ impl DVec4 {
     #[cfg(feature = "u64")]
     #[inline]
     #[must_use]
-    pub fn as_u64vec4(self) -> crate::U64Vec4 {
+    pub const fn as_u64vec4(self) -> crate::U64Vec4 {
         crate::U64Vec4::new(self.x as u64, self.y as u64, self.z as u64, self.w as u64)
     }
 
@@ -1266,7 +1266,7 @@ impl DVec4 {
     #[cfg(feature = "isize")]
     #[inline]
     #[must_use]
-    pub fn as_isizevec4(self) -> crate::ISizeVec4 {
+    pub const fn as_isizevec4(self) -> crate::ISizeVec4 {
         crate::ISizeVec4::new(
             self.x as isize,
             self.y as isize,
@@ -1279,7 +1279,7 @@ impl DVec4 {
     #[cfg(feature = "usize")]
     #[inline]
     #[must_use]
-    pub fn as_usizevec4(self) -> crate::USizeVec4 {
+    pub const fn as_usizevec4(self) -> crate::USizeVec4 {
         crate::USizeVec4::new(
             self.x as usize,
             self.y as usize,

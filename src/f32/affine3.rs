@@ -56,7 +56,7 @@ impl Affine3 {
     /// Creates an affine transform from a `[f32; 12]` array stored in column major order.
     #[inline]
     #[must_use]
-    pub fn from_cols_array(m: &[f32; 12]) -> Self {
+    pub const fn from_cols_array(m: &[f32; 12]) -> Self {
         Self {
             matrix3: Mat3::from_cols_array(&[m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8]]),
             translation: Vec3::from_array([m[9], m[10], m[11]]),
@@ -66,7 +66,7 @@ impl Affine3 {
     /// Creates a `[f32; 12]` array storing data in column major order.
     #[inline]
     #[must_use]
-    pub fn to_cols_array(&self) -> [f32; 12] {
+    pub const fn to_cols_array(&self) -> [f32; 12] {
         let x = &self.matrix3.x_axis;
         let y = &self.matrix3.y_axis;
         let z = &self.matrix3.z_axis;
@@ -130,7 +130,7 @@ impl Affine3 {
     /// Note that if any scale is zero the transform will be non-invertible.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: Vec3) -> Self {
+    pub const fn from_scale(scale: Vec3) -> Self {
         Self {
             matrix3: Mat3::from_diagonal(scale),
             translation: Vec3::ZERO,

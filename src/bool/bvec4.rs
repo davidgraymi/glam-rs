@@ -57,21 +57,21 @@ impl BVec4 {
     /// into the first lowest bit, element `y` into the second, etc.
     #[inline]
     #[must_use]
-    pub fn bitmask(self) -> u32 {
+    pub const fn bitmask(self) -> u32 {
         (self.x as u32) | ((self.y as u32) << 1) | ((self.z as u32) << 2) | ((self.w as u32) << 3)
     }
 
     /// Returns true if any of the elements are true, false otherwise.
     #[inline]
     #[must_use]
-    pub fn any(self) -> bool {
+    pub const fn any(self) -> bool {
         self.x || self.y || self.z || self.w
     }
 
     /// Returns true if all the elements are true, false otherwise.
     #[inline]
     #[must_use]
-    pub fn all(self) -> bool {
+    pub const fn all(self) -> bool {
         self.x && self.y && self.z && self.w
     }
 
@@ -106,13 +106,13 @@ impl BVec4 {
 
     #[inline]
     #[must_use]
-    fn into_bool_array(self) -> [bool; 4] {
+    const fn into_bool_array(self) -> [bool; 4] {
         [self.x, self.y, self.z, self.w]
     }
 
     #[inline]
     #[must_use]
-    fn into_u32_array(self) -> [u32; 4] {
+    const fn into_u32_array(self) -> [u32; 4] {
         [
             MASK[self.x as usize],
             MASK[self.y as usize],

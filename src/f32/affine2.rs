@@ -63,7 +63,7 @@ impl Affine2 {
     /// Creates an affine transform from a `[f32; 6]` array stored in column major order.
     #[inline]
     #[must_use]
-    pub fn from_cols_array(m: &[f32; 6]) -> Self {
+    pub const fn from_cols_array(m: &[f32; 6]) -> Self {
         Self {
             matrix2: Mat2::from_cols_array(&[m[0], m[1], m[2], m[3]]),
             translation: Vec2::from_array([m[4], m[5]]),
@@ -135,7 +135,7 @@ impl Affine2 {
     /// Note that if any scale is zero the transform will be non-invertible.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: Vec2) -> Self {
+    pub const fn from_scale(scale: Vec2) -> Self {
         Self {
             matrix2: Mat2::from_diagonal(scale),
             translation: Vec2::ZERO,
@@ -155,7 +155,7 @@ impl Affine2 {
     /// Creates an affine transformation from the given 2D `translation`.
     #[inline]
     #[must_use]
-    pub fn from_translation(translation: Vec2) -> Self {
+    pub const fn from_translation(translation: Vec2) -> Self {
         Self {
             matrix2: Mat2::IDENTITY,
             translation,
@@ -165,7 +165,7 @@ impl Affine2 {
     /// Creates an affine transform from a 2x2 matrix (expressing scale, shear and rotation)
     #[inline]
     #[must_use]
-    pub fn from_mat2(matrix2: Mat2) -> Self {
+    pub const fn from_mat2(matrix2: Mat2) -> Self {
         Self {
             matrix2,
             translation: Vec2::ZERO,
@@ -179,7 +179,7 @@ impl Affine2 {
     /// `Affine2::from_translation(translation) * Affine2::from_mat2(mat2)`
     #[inline]
     #[must_use]
-    pub fn from_mat2_translation(matrix2: Mat2, translation: Vec2) -> Self {
+    pub const fn from_mat2_translation(matrix2: Mat2, translation: Vec2) -> Self {
         Self {
             matrix2,
             translation,

@@ -168,7 +168,7 @@ impl Vec2 {
     /// Creates a 2D vector from `self` with the given value of `x`.
     #[inline]
     #[must_use]
-    pub fn with_x(mut self, x: f32) -> Self {
+    pub const fn with_x(mut self, x: f32) -> Self {
         self.x = x;
         self
     }
@@ -176,7 +176,7 @@ impl Vec2 {
     /// Creates a 2D vector from `self` with the given value of `y`.
     #[inline]
     #[must_use]
-    pub fn with_y(mut self, y: f32) -> Self {
+    pub const fn with_y(mut self, y: f32) -> Self {
         self.y = y;
         self
     }
@@ -1084,7 +1084,7 @@ impl Vec2 {
     #[cfg(feature = "f64")]
     #[inline]
     #[must_use]
-    pub fn as_dvec2(self) -> crate::DVec2 {
+    pub const fn as_dvec2(self) -> crate::DVec2 {
         crate::DVec2::new(self.x as f64, self.y as f64)
     }
 
@@ -1092,7 +1092,7 @@ impl Vec2 {
     #[cfg(feature = "i8")]
     #[inline]
     #[must_use]
-    pub fn as_i8vec2(self) -> crate::I8Vec2 {
+    pub const fn as_i8vec2(self) -> crate::I8Vec2 {
         crate::I8Vec2::new(self.x as i8, self.y as i8)
     }
 
@@ -1100,7 +1100,7 @@ impl Vec2 {
     #[cfg(feature = "u8")]
     #[inline]
     #[must_use]
-    pub fn as_u8vec2(self) -> crate::U8Vec2 {
+    pub const fn as_u8vec2(self) -> crate::U8Vec2 {
         crate::U8Vec2::new(self.x as u8, self.y as u8)
     }
 
@@ -1108,7 +1108,7 @@ impl Vec2 {
     #[cfg(feature = "i16")]
     #[inline]
     #[must_use]
-    pub fn as_i16vec2(self) -> crate::I16Vec2 {
+    pub const fn as_i16vec2(self) -> crate::I16Vec2 {
         crate::I16Vec2::new(self.x as i16, self.y as i16)
     }
 
@@ -1116,7 +1116,7 @@ impl Vec2 {
     #[cfg(feature = "u16")]
     #[inline]
     #[must_use]
-    pub fn as_u16vec2(self) -> crate::U16Vec2 {
+    pub const fn as_u16vec2(self) -> crate::U16Vec2 {
         crate::U16Vec2::new(self.x as u16, self.y as u16)
     }
 
@@ -1124,7 +1124,7 @@ impl Vec2 {
     #[cfg(feature = "i32")]
     #[inline]
     #[must_use]
-    pub fn as_ivec2(self) -> crate::IVec2 {
+    pub const fn as_ivec2(self) -> crate::IVec2 {
         crate::IVec2::new(self.x as i32, self.y as i32)
     }
 
@@ -1132,7 +1132,7 @@ impl Vec2 {
     #[cfg(feature = "u32")]
     #[inline]
     #[must_use]
-    pub fn as_uvec2(self) -> crate::UVec2 {
+    pub const fn as_uvec2(self) -> crate::UVec2 {
         crate::UVec2::new(self.x as u32, self.y as u32)
     }
 
@@ -1140,7 +1140,7 @@ impl Vec2 {
     #[cfg(feature = "i64")]
     #[inline]
     #[must_use]
-    pub fn as_i64vec2(self) -> crate::I64Vec2 {
+    pub const fn as_i64vec2(self) -> crate::I64Vec2 {
         crate::I64Vec2::new(self.x as i64, self.y as i64)
     }
 
@@ -1148,7 +1148,7 @@ impl Vec2 {
     #[cfg(feature = "u64")]
     #[inline]
     #[must_use]
-    pub fn as_u64vec2(self) -> crate::U64Vec2 {
+    pub const fn as_u64vec2(self) -> crate::U64Vec2 {
         crate::U64Vec2::new(self.x as u64, self.y as u64)
     }
 
@@ -1156,7 +1156,7 @@ impl Vec2 {
     #[cfg(feature = "isize")]
     #[inline]
     #[must_use]
-    pub fn as_isizevec2(self) -> crate::ISizeVec2 {
+    pub const fn as_isizevec2(self) -> crate::ISizeVec2 {
         crate::ISizeVec2::new(self.x as isize, self.y as isize)
     }
 
@@ -1164,7 +1164,7 @@ impl Vec2 {
     #[cfg(feature = "usize")]
     #[inline]
     #[must_use]
-    pub fn as_usizevec2(self) -> crate::USizeVec2 {
+    pub const fn as_usizevec2(self) -> crate::USizeVec2 {
         crate::USizeVec2::new(self.x as usize, self.y as usize)
     }
 }

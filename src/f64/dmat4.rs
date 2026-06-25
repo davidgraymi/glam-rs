@@ -341,7 +341,7 @@ impl DMat4 {
     /// [`Self::transform_point3()`] and [`Self::transform_vector3()`].
     #[inline]
     #[must_use]
-    pub fn from_translation(translation: DVec3) -> Self {
+    pub const fn from_translation(translation: DVec3) -> Self {
         Self::from_cols(
             DVec4::X,
             DVec4::Y,
@@ -486,7 +486,7 @@ impl DMat4 {
     /// Will panic if all elements of `scale` are zero when `glam_assert` is enabled.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: DVec3) -> Self {
+    pub const fn from_scale(scale: DVec3) -> Self {
         // Do not panic as long as any component is non-zero
         glam_assert!(scale.cmpne(DVec3::ZERO).any());
 
@@ -608,7 +608,7 @@ impl DMat4 {
     /// Returns the transpose of `self`.
     #[inline]
     #[must_use]
-    pub fn transpose(&self) -> Self {
+    pub const fn transpose(&self) -> Self {
         Self {
             x_axis: DVec4::new(self.x_axis.x, self.y_axis.x, self.z_axis.x, self.w_axis.x),
             y_axis: DVec4::new(self.x_axis.y, self.y_axis.y, self.z_axis.y, self.w_axis.y),
@@ -620,7 +620,7 @@ impl DMat4 {
     /// Returns the diagonal of `self`.
     #[inline]
     #[must_use]
-    pub fn diagonal(&self) -> DVec4 {
+    pub const fn diagonal(&self) -> DVec4 {
         DVec4::new(self.x_axis.x, self.y_axis.y, self.z_axis.z, self.w_axis.w)
     }
 

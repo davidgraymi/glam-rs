@@ -70,7 +70,7 @@ impl Affine3A {
     /// Creates an affine transform from a `[f32; 12]` array stored in column major order.
     #[inline]
     #[must_use]
-    pub fn from_cols_array(m: &[f32; 12]) -> Self {
+    pub const fn from_cols_array(m: &[f32; 12]) -> Self {
         Self {
             matrix3: Mat3A::from_cols_array(&[
                 m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8],
@@ -146,7 +146,7 @@ impl Affine3A {
     /// Note that if any scale is zero the transform will be non-invertible.
     #[inline]
     #[must_use]
-    pub fn from_scale(scale: Vec3) -> Self {
+    pub const fn from_scale(scale: Vec3) -> Self {
         Self {
             matrix3: Mat3A::from_diagonal(scale),
             translation: Vec3A::ZERO,

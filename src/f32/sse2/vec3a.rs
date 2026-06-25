@@ -185,7 +185,7 @@ impl Vec3A {
     /// On architectures where SIMD is supported such as SSE2 on `x86_64` this conversion is a noop.
     #[inline]
     #[must_use]
-    pub fn from_vec4(v: Vec4) -> Self {
+    pub const fn from_vec4(v: Vec4) -> Self {
         Self(v.0)
     }
 

@@ -484,14 +484,14 @@ impl DQuat {
     /// `[x, y, z, w]`
     #[inline]
     #[must_use]
-    pub fn to_array(self) -> [f64; 4] {
+    pub const fn to_array(self) -> [f64; 4] {
         [self.x, self.y, self.z, self.w]
     }
 
     /// Returns the vector part of the quaternion.
     #[inline]
     #[must_use]
-    pub fn xyz(self) -> DVec3 {
+    pub const fn xyz(self) -> DVec3 {
         DVec3::new(self.x, self.y, self.z)
     }
 
@@ -836,7 +836,7 @@ impl DQuat {
 
     #[inline]
     #[must_use]
-    pub fn as_quat(self) -> Quat {
+    pub const fn as_quat(self) -> Quat {
         Quat::from_xyzw(self.x as f32, self.y as f32, self.z as f32, self.w as f32)
     }
 }
