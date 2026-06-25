@@ -115,7 +115,7 @@ impl Vec2 {
     /// uses the element from `if_false`.
     #[inline]
     #[must_use]
-    pub fn select(mask: BVec2, if_true: Self, if_false: Self) -> Self {
+    pub const fn select(mask: BVec2, if_true: Self, if_false: Self) -> Self {
         Self {
             x: if mask.test(0) { if_true.x } else { if_false.x },
             y: if mask.test(1) { if_true.y } else { if_false.y },
@@ -168,7 +168,7 @@ impl Vec2 {
     /// Creates a 2D vector from `self` with the given value of `x`.
     #[inline]
     #[must_use]
-    pub fn with_x(mut self, x: f32) -> Self {
+    pub const fn with_x(mut self, x: f32) -> Self {
         self.x = x;
         self
     }
@@ -176,7 +176,7 @@ impl Vec2 {
     /// Creates a 2D vector from `self` with the given value of `y`.
     #[inline]
     #[must_use]
-    pub fn with_y(mut self, y: f32) -> Self {
+    pub const fn with_y(mut self, y: f32) -> Self {
         self.y = y;
         self
     }
@@ -184,14 +184,14 @@ impl Vec2 {
     /// Computes the dot product of `self` and `rhs`.
     #[inline]
     #[must_use]
-    pub fn dot(self, rhs: Self) -> f32 {
+    pub const fn dot(self, rhs: Self) -> f32 {
         (self.x * rhs.x) + (self.y * rhs.y)
     }
 
     /// Returns a vector where every component is the dot product of `self` and `rhs`.
     #[inline]
     #[must_use]
-    pub fn dot_into_vec(self, rhs: Self) -> Self {
+    pub const fn dot_into_vec(self, rhs: Self) -> Self {
         Self::splat(self.dot(rhs))
     }
 
@@ -203,7 +203,7 @@ impl Vec2 {
     /// different SIMD architectures.
     #[inline]
     #[must_use]
-    pub fn min(self, rhs: Self) -> Self {
+    pub const fn min(self, rhs: Self) -> Self {
         Self {
             x: if self.x < rhs.x { self.x } else { rhs.x },
             y: if self.y < rhs.y { self.y } else { rhs.y },
@@ -218,7 +218,7 @@ impl Vec2 {
     /// different SIMD architectures.
     #[inline]
     #[must_use]
-    pub fn max(self, rhs: Self) -> Self {
+    pub const fn max(self, rhs: Self) -> Self {
         Self {
             x: if self.x > rhs.x { self.x } else { rhs.x },
             y: if self.y > rhs.y { self.y } else { rhs.y },
@@ -237,7 +237,7 @@ impl Vec2 {
     /// Will panic if `min` is greater than `max` when `glam_assert` is enabled.
     #[inline]
     #[must_use]
-    pub fn clamp(self, min: Self, max: Self) -> Self {
+    pub const fn clamp(self, min: Self, max: Self) -> Self {
         glam_assert!(min.cmple(max).all(), "clamp: expected min <= max");
         self.max(min).min(max)
     }
@@ -250,9 +250,12 @@ impl Vec2 {
     /// different SIMD architectures.
     #[inline]
     #[must_use]
-    pub fn min_element(self) -> f32 {
-        let min = |a, b| if a < b { a } else { b };
-        min(self.x, self.y)
+    pub const fn min_element(self) -> f32 {
+        if self.x < self.y {
+            self.x
+        } else {
+            self.y
+        }
     }
 
     /// Returns the horizontal maximum of `self`.
@@ -263,16 +266,19 @@ impl Vec2 {
     /// different SIMD architectures.
     #[inline]
     #[must_use]
-    pub fn max_element(self) -> f32 {
-        let max = |a, b| if a > b { a } else { b };
-        max(self.x, self.y)
+    pub const fn max_element(self) -> f32 {
+        if self.x > self.y {
+            self.x
+        } else {
+            self.y
+        }
     }
 
     /// Returns the index of the first minimum element of `self`.
     #[doc(alias = "argmin")]
     #[inline]
     #[must_use]
-    pub fn min_position(self) -> usize {
+    pub const fn min_position(self) -> usize {
         if self.x <= self.y {
             0
         } else {
@@ -284,7 +290,7 @@ impl Vec2 {
     #[doc(alias = "argmax")]
     #[inline]
     #[must_use]
-    pub fn max_position(self) -> usize {
+    pub const fn max_position(self) -> usize {
         if self.x >= self.y {
             0
         } else {
@@ -297,7 +303,7 @@ impl Vec2 {
     /// In other words, this computes `self.x + self.y + ..`.
     #[inline]
     #[must_use]
-    pub fn element_sum(self) -> f32 {
+    pub const fn element_sum(self) -> f32 {
         self.x + self.y
     }
 
@@ -306,7 +312,7 @@ impl Vec2 {
     /// In other words, this computes `self.x * self.y * ..`.
     #[inline]
     #[must_use]
-    pub fn element_product(self) -> f32 {
+    pub const fn element_product(self) -> f32 {
         self.x * self.y
     }
 
@@ -470,7 +476,7 @@ impl Vec2 {
     #[doc(alias = "magnitude2")]
     #[inline]
     #[must_use]
-    pub fn length_squared(self) -> f32 {
+    pub const fn length_squared(self) -> f32 {
         self.dot(self)
     }
 
@@ -727,7 +733,7 @@ impl Vec2 {
     /// Returns a vector containing all elements of `self` clamped to the range of `[0, 1]`.
     #[inline]
     #[must_use]
-    pub fn saturate(self) -> Self {
+    pub const fn saturate(self) -> Self {
         self.clamp(Self::ZERO, Self::ONE)
     }
 
@@ -828,7 +834,7 @@ impl Vec2 {
     /// Returns a vector containing the reciprocal `1.0/n` of each element of `self`.
     #[inline]
     #[must_use]
-    pub fn recip(self) -> Self {
+    pub const fn recip(self) -> Self {
         Self {
             x: 1.0 / self.x,
             y: 1.0 / self.y,
@@ -1031,7 +1037,7 @@ impl Vec2 {
     /// Returns a vector that is equal to `self` rotated by 90 degrees.
     #[inline]
     #[must_use]
-    pub fn perp(self) -> Self {
+    pub const fn perp(self) -> Self {
         Self {
             x: -self.y,
             y: self.x,
@@ -1045,7 +1051,7 @@ impl Vec2 {
     #[doc(alias = "determinant")]
     #[inline]
     #[must_use]
-    pub fn perp_dot(self, rhs: Self) -> f32 {
+    pub const fn perp_dot(self, rhs: Self) -> f32 {
         (self.x * rhs.y) - (self.y * rhs.x)
     }
 
@@ -1058,7 +1064,7 @@ impl Vec2 {
     /// and rotate [`Vec2::Y`] around it returning `-Vec2::Y`.
     #[inline]
     #[must_use]
-    pub fn rotate(self, rhs: Self) -> Self {
+    pub const fn rotate(self, rhs: Self) -> Self {
         Self {
             x: self.x * rhs.x - self.y * rhs.y,
             y: self.y * rhs.x + self.x * rhs.y,
@@ -1084,7 +1090,7 @@ impl Vec2 {
     #[cfg(feature = "f64")]
     #[inline]
     #[must_use]
-    pub fn as_dvec2(self) -> crate::DVec2 {
+    pub const fn as_dvec2(self) -> crate::DVec2 {
         crate::DVec2::new(self.x as f64, self.y as f64)
     }
 
@@ -1092,7 +1098,7 @@ impl Vec2 {
     #[cfg(feature = "i8")]
     #[inline]
     #[must_use]
-    pub fn as_i8vec2(self) -> crate::I8Vec2 {
+    pub const fn as_i8vec2(self) -> crate::I8Vec2 {
         crate::I8Vec2::new(self.x as i8, self.y as i8)
     }
 
@@ -1100,7 +1106,7 @@ impl Vec2 {
     #[cfg(feature = "u8")]
     #[inline]
     #[must_use]
-    pub fn as_u8vec2(self) -> crate::U8Vec2 {
+    pub const fn as_u8vec2(self) -> crate::U8Vec2 {
         crate::U8Vec2::new(self.x as u8, self.y as u8)
     }
 
@@ -1108,7 +1114,7 @@ impl Vec2 {
     #[cfg(feature = "i16")]
     #[inline]
     #[must_use]
-    pub fn as_i16vec2(self) -> crate::I16Vec2 {
+    pub const fn as_i16vec2(self) -> crate::I16Vec2 {
         crate::I16Vec2::new(self.x as i16, self.y as i16)
     }
 
@@ -1116,7 +1122,7 @@ impl Vec2 {
     #[cfg(feature = "u16")]
     #[inline]
     #[must_use]
-    pub fn as_u16vec2(self) -> crate::U16Vec2 {
+    pub const fn as_u16vec2(self) -> crate::U16Vec2 {
         crate::U16Vec2::new(self.x as u16, self.y as u16)
     }
 
@@ -1124,7 +1130,7 @@ impl Vec2 {
     #[cfg(feature = "i32")]
     #[inline]
     #[must_use]
-    pub fn as_ivec2(self) -> crate::IVec2 {
+    pub const fn as_ivec2(self) -> crate::IVec2 {
         crate::IVec2::new(self.x as i32, self.y as i32)
     }
 
@@ -1132,7 +1138,7 @@ impl Vec2 {
     #[cfg(feature = "u32")]
     #[inline]
     #[must_use]
-    pub fn as_uvec2(self) -> crate::UVec2 {
+    pub const fn as_uvec2(self) -> crate::UVec2 {
         crate::UVec2::new(self.x as u32, self.y as u32)
     }
 
@@ -1140,7 +1146,7 @@ impl Vec2 {
     #[cfg(feature = "i64")]
     #[inline]
     #[must_use]
-    pub fn as_i64vec2(self) -> crate::I64Vec2 {
+    pub const fn as_i64vec2(self) -> crate::I64Vec2 {
         crate::I64Vec2::new(self.x as i64, self.y as i64)
     }
 
@@ -1148,7 +1154,7 @@ impl Vec2 {
     #[cfg(feature = "u64")]
     #[inline]
     #[must_use]
-    pub fn as_u64vec2(self) -> crate::U64Vec2 {
+    pub const fn as_u64vec2(self) -> crate::U64Vec2 {
         crate::U64Vec2::new(self.x as u64, self.y as u64)
     }
 
@@ -1156,7 +1162,7 @@ impl Vec2 {
     #[cfg(feature = "isize")]
     #[inline]
     #[must_use]
-    pub fn as_isizevec2(self) -> crate::ISizeVec2 {
+    pub const fn as_isizevec2(self) -> crate::ISizeVec2 {
         crate::ISizeVec2::new(self.x as isize, self.y as isize)
     }
 
@@ -1164,7 +1170,7 @@ impl Vec2 {
     #[cfg(feature = "usize")]
     #[inline]
     #[must_use]
-    pub fn as_usizevec2(self) -> crate::USizeVec2 {
+    pub const fn as_usizevec2(self) -> crate::USizeVec2 {
         crate::USizeVec2::new(self.x as usize, self.y as usize)
     }
 }

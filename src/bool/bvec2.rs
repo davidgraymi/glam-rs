@@ -55,21 +55,21 @@ impl BVec2 {
     /// into the first lowest bit, element `y` into the second, etc.
     #[inline]
     #[must_use]
-    pub fn bitmask(self) -> u32 {
+    pub const fn bitmask(self) -> u32 {
         (self.x as u32) | ((self.y as u32) << 1)
     }
 
     /// Returns true if any of the elements are true, false otherwise.
     #[inline]
     #[must_use]
-    pub fn any(self) -> bool {
+    pub const fn any(self) -> bool {
         self.x || self.y
     }
 
     /// Returns true if all the elements are true, false otherwise.
     #[inline]
     #[must_use]
-    pub fn all(self) -> bool {
+    pub const fn all(self) -> bool {
         self.x && self.y
     }
 
@@ -78,7 +78,7 @@ impl BVec2 {
     /// Panics if `index` is greater than 1.
     #[inline]
     #[must_use]
-    pub fn test(self, index: usize) -> bool {
+    pub const fn test(self, index: usize) -> bool {
         match index {
             0 => self.x,
             1 => self.y,
@@ -90,7 +90,7 @@ impl BVec2 {
     ///
     /// Panics if `index` is greater than 1.
     #[inline]
-    pub fn set(&mut self, index: usize, value: bool) {
+    pub const fn set(&mut self, index: usize, value: bool) {
         match index {
             0 => self.x = value,
             1 => self.y = value,
@@ -100,13 +100,13 @@ impl BVec2 {
 
     #[inline]
     #[must_use]
-    fn into_bool_array(self) -> [bool; 2] {
+    const fn into_bool_array(self) -> [bool; 2] {
         [self.x, self.y]
     }
 
     #[inline]
     #[must_use]
-    fn into_u32_array(self) -> [u32; 2] {
+    const fn into_u32_array(self) -> [u32; 2] {
         [MASK[self.x as usize], MASK[self.y as usize]]
     }
 }
