@@ -169,7 +169,7 @@ impl Mat3A {
     /// Creates a 3x3 matrix from a 4x4 matrix, discarding the 4th row and column.
     #[inline]
     #[must_use]
-    pub fn from_mat4(m: Mat4) -> Self {
+    pub const fn from_mat4(m: Mat4) -> Self {
         Self::from_cols(
             Vec3A::from_vec4(m.x_axis),
             Vec3A::from_vec4(m.y_axis),

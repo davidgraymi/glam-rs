@@ -270,7 +270,7 @@ impl DAffine3 {
     /// i.e. contain no perspective transform.
     #[inline]
     #[must_use]
-    pub fn from_mat4(m: DMat4) -> Self {
+    pub const fn from_mat4(m: DMat4) -> Self {
         Self {
             matrix3: DMat3::from_cols(
                 DVec3::from_vec4(m.x_axis),

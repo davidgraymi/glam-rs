@@ -217,7 +217,7 @@ impl DVec3 {
     /// Creates a homogeneous coordinate from `self`, equivalent to `self.extend(1.0)`.
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(self) -> DVec4 {
+    pub const fn to_homogeneous(self) -> DVec4 {
         self.extend(1.0)
     }
 

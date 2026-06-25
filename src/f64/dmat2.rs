@@ -414,7 +414,7 @@ impl DMat2 {
     #[cfg(feature = "f64")]
     #[inline]
     #[must_use]
-    pub fn as_mat2(&self) -> Mat2 {
+    pub const fn as_mat2(&self) -> Mat2 {
         Mat2::from_cols(self.x_axis.as_vec2(), self.y_axis.as_vec2())
     }
 }

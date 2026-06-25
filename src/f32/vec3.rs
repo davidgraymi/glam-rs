@@ -209,7 +209,7 @@ impl Vec3 {
     /// Creates a homogeneous coordinate from `self`, equivalent to `self.extend(1.0)`.
     #[inline]
     #[must_use]
-    pub fn to_homogeneous(self) -> Vec4 {
+    pub const fn to_homogeneous(self) -> Vec4 {
         self.extend(1.0)
     }
 

@@ -797,7 +797,7 @@ impl Mat3 {
     #[cfg(feature = "f64")]
     #[inline]
     #[must_use]
-    pub fn as_dmat3(&self) -> DMat3 {
+    pub const fn as_dmat3(&self) -> DMat3 {
         DMat3::from_cols(
             self.x_axis.as_dvec3(),
             self.y_axis.as_dvec3(),
